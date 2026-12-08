@@ -1,0 +1,160 @@
+{
+  "chapter_number": 5,
+  "chapter_title": "An intuitive ensemble modelling with X-AI architecture for autism classification",
+  "authors": [
+    "Samuel Sandeep",
+    "Amritpal Singh",
+    "Aditya Khamparia"
+  ],
+  "doi": "10.1201/9781003220107-5",
+  "book_title": "Explainable Artificial Intelligence for Biomedical and Healthcare Applications",
+  "editors": [
+    "Aditya Khamparia",
+    "Deepak Gupta"
+  ],
+  "publisher": "CRC Press",
+  "year": 2025,
+  "book_pages": "56-80",
+  "pdf_pages": 25,
+  "keywords": [
+    "Autism Spectrum Disorder (ASD)",
+    "Explainable AI (X-AI)",
+    "Ensemble Modelling",
+    "LSTM",
+    "LIME",
+    "Classification"
+  ],
+  "research_parts": [
+    {
+      "id": "01_Introduction",
+      "title": "5.1 Introduction",
+      "subsections": [
+        "5.1.1 Problem statement",
+        "5.1.2 Objectives",
+        "5.1.3 Overview"
+      ],
+      "pdf_file": "research_parts/01_Introduction.pdf",
+      "markdown_file": "research_parts/01_Introduction.md",
+      "pdf_pages": "1-3",
+      "book_pages": "56-58"
+    },
+    {
+      "id": "02_Literature_Review",
+      "title": "5.2 Literature Review",
+      "subsections": [
+        "5.2.1 Conclusive methodology",
+        "5.2.2 Contributions and key findings",
+        "5.2.3 Research gap"
+      ],
+      "pdf_file": "research_parts/02_Literature_Review.pdf",
+      "markdown_file": "research_parts/02_Literature_Review.md",
+      "pdf_pages": "3-6",
+      "book_pages": "58-61"
+    },
+    {
+      "id": "03_Methodology",
+      "title": "5.3 Methodology",
+      "subsections": [
+        "Table 5.1 Contributions and findings in XAI",
+        "5.3.1 Block diagram",
+        "5.3.2 Architecture (LIME, Perturbation, Feature Importance, Ensemble Pipelines)",
+        "5.3.3 Algorithm",
+        "5.3.4 Experimental setup"
+      ],
+      "pdf_file": "research_parts/03_Methodology.pdf",
+      "markdown_file": "research_parts/03_Methodology.md",
+      "pdf_pages": "6-14",
+      "book_pages": "61-69"
+    },
+    {
+      "id": "04_Results_and_Discussion",
+      "title": "5.4-5.6 Results, Phases, and Training/Testing Plots",
+      "subsections": [
+        "5.4 Results and Discussion (5.4.1-5.4.5)",
+        "5.5 Phases 1 and II",
+        "5.6 Training and Testing Plots"
+      ],
+      "pdf_file": "research_parts/04_Results_and_Discussion.pdf",
+      "markdown_file": "research_parts/04_Results_and_Discussion.md",
+      "pdf_pages": "14-23",
+      "book_pages": "69-78"
+    },
+    {
+      "id": "05_Conclusion_and_References",
+      "title": "5.7 Conclusion and References",
+      "subsections": [
+        "5.7 Conclusion",
+        "References (1-19)"
+      ],
+      "pdf_file": "research_parts/05_Conclusion_and_References.pdf",
+      "markdown_file": "research_parts/05_Conclusion_and_References.md",
+      "pdf_pages": "23-25",
+      "book_pages": "78-80"
+    }
+  ],
+  "charts": [
+    {
+      "file": "charts/Figure_5_1_Block_Diagram_XAI_Ensemble_LSTM.png",
+      "caption": "Figure 5.1: Representing overall block diagram flow of X-AI with Ensemble LSTM model",
+      "pdf_page": 11,
+      "book_page": 66,
+      "width": 2681,
+      "height": 1438
+    },
+    {
+      "file": "charts/Figure_5_2_ML_based_XAI.png",
+      "caption": "Figure 5.2: ML based X-AI",
+      "pdf_page": 17,
+      "book_page": 72,
+      "width": 3897,
+      "height": 879
+    },
+    {
+      "file": "charts/Figure_5_3_Preprocessing_Boosting_Filter.png",
+      "caption": "Figure 5.3: After preprocessing using boosting filter",
+      "pdf_page": 19,
+      "book_page": 74,
+      "width": 3898,
+      "height": 1653
+    },
+    {
+      "file": "charts/Figure_5_4_A1_A3_Test_Scores.png",
+      "caption": "Figure 5.4: The score of A1-A3 tests for autism indicating the correct and wrong answers",
+      "pdf_page": 20,
+      "book_page": 75,
+      "width": 2669,
+      "height": 1895
+    },
+    {
+      "file": "charts/Figure_5_5_Training_Validation_Loss_Accuracy.png",
+      "caption": "Figure 5.5: The overall performance epochs with validation and training loss-accuracy",
+      "pdf_page": 21,
+      "book_page": 76,
+      "width": 2681,
+      "height": 3230
+    },
+    {
+      "file": "charts/Figure_5_6_Ensemble_Classifier_Confusion_Chart.png",
+      "caption": "Figure 5.6: The proposed ensemble classifier with a confusion chart",
+      "pdf_page": 22,
+      "book_page": 77,
+      "width": 2515,
+      "height": 1800
+    }
+  ],
+  "tables": [
+    {
+      "name": "Table 5.1",
+      "title": "Contributions and findings in XAI",
+      "pdf_pages": "7-10",
+      "book_pages": "62-65"
+    },
+    {
+      "name": "Table 5.2",
+      "title": "Tabulations (Overall model comparison)",
+      "pdf_pages": "22-23",
+      "book_pages": "77-78"
+    }
+  ],
+  "references_count": 19
+}
