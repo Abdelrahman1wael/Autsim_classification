@@ -1,0 +1,60 @@
+{
+  "fileInfos" : [ {
+    "path" : "dataset_agent.py",
+    "modificationInfo" : {
+      "contentHash" : 2058816177,
+      "lastModified" : 1796690497878
+    },
+    "linesOfCode" : 197
+  }, {
+    "path" : "run_pipeline.py",
+    "modificationInfo" : {
+      "contentHash" : 1792564115,
+      "lastModified" : 1796781940655
+    },
+    "linesOfCode" : 86
+  }, {
+    "path" : "src\\__init__.py",
+    "modificationInfo" : {
+      "contentHash" : 228858935,
+      "lastModified" : 1796781941187
+    },
+    "linesOfCode" : 2
+  }, {
+    "path" : "src\\data_loader.py",
+    "modificationInfo" : {
+      "contentHash" : -1262154282,
+      "lastModified" : 1796781942114
+    },
+    "linesOfCode" : 44
+  }, {
+    "path" : "src\\deep_models.py",
+    "modificationInfo" : {
+      "contentHash" : 1017234776,
+      "lastModified" : 1796781942436
+    },
+    "linesOfCode" : 141
+  }, {
+    "path" : "src\\ensemble_models.py",
+    "modificationInfo" : {
+      "contentHash" : 676625887,
+      "lastModified" : 1796781943471
+    },
+    "linesOfCode" : 68
+  }, {
+    "path" : "src\\evaluation.py",
+    "modificationInfo" : {
+      "contentHash" : 892344482,
+      "lastModified" : 1796781944048
+    },
+    "linesOfCode" : 101
+  }, {
+    "path" : "src\\xai_lime.py",
+    "modificationInfo" : {
+      "contentHash" : -860717407,
+      "lastModified" : 1796781945369
+    },
+    "linesOfCode" : 48
+  } ],
+  "appVersion" : "1.3.0"
+}
