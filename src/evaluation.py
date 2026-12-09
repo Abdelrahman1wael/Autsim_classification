@@ -18,17 +18,26 @@ from sklearn.metrics import (
 )
 
 
-def evaluate_classifier(name: str, model, X_test_sc, y_test) -> tuple[dict, object, object]:
-    """Compute full imbalanced-aware classification metrics on the test set."""
+def evaluate_classifier(name: str, model, X_train_sc, y_train, X_test_sc, y_test) -> tuple[dict, object, object]:
+    """Compute Train vs Test metrics to verify generalization and zero overfitting."""
+    tr_preds = model.predict(X_train_sc)
     preds = model.predict(X_test_sc)
     probs = model.predict_proba(X_test_sc)[:, 1]
+    tr_acc = accuracy_score(y_train, tr_preds)
+    te_acc = accuracy_score(y_test, preds)
+    tr_f1 = f1_score(y_train, tr_preds, zero_division=0)
+    te_f1 = f1_score(y_test, preds, zero_division=0)
     row = {
         "Model": name,
-        "Accuracy": round(accuracy_score(y_test, preds), 4),
+        "Train_Acc": round(tr_acc, 4),
+        "Test_Acc": round(te_acc, 4),
+        "Acc_Gap": round(tr_acc - te_acc, 4),
+        "Train_F1": round(tr_f1, 4),
+        "Test_F1": round(te_f1, 4),
+        "F1_Gap": round(tr_f1 - te_f1, 4),
         "Balanced_Acc": round(balanced_accuracy_score(y_test, preds), 4),
         "Precision_YES": round(precision_score(y_test, preds, zero_division=0), 4),
         "Recall_YES": round(recall_score(y_test, preds, zero_division=0), 4),
-        "F1_YES": round(f1_score(y_test, preds, zero_division=0), 4),
         "ROC_AUC": round(roc_auc_score(y_test, probs), 4),
         "PR_AUC": round(average_precision_score(y_test, probs), 4),
     }
@@ -40,15 +49,15 @@ def save_epoch_curves(hist_100: pd.DataFrame, hist_300: pd.DataFrame, out_dir: P
     for row, (hist, label) in enumerate([(hist_100, "100 Epochs"), (hist_300, "300 Epochs")]):
         axes[row, 0].plot(hist["epoch"], hist["tr_acc"], label="Train Acc")
         axes[row, 0].plot(hist["epoch"], hist["val_acc"], label="Val Acc")
-        axes[row, 0].set_title(f"PyTorch LSTM Accuracy ({label})")
+        axes[row, 0].set_title(f"Proposed LSTM Accuracy ({label})")
         axes[row, 0].legend()
 
         axes[row, 1].plot(hist["epoch"], hist["tr_loss"], label="Train Loss")
         axes[row, 1].plot(hist["epoch"], hist["val_loss"], label="Val Loss")
-        axes[row, 1].set_title(f"PyTorch LSTM Loss ({label})")
+        axes[row, 1].set_title(f"Proposed LSTM Loss ({label})")
         axes[row, 1].legend()
 
-    plt.suptitle("PyTorch LSTM Training & Validation Curves (100 & 300 Epochs)", y=1.02)
+    plt.suptitle("Proposed LSTM Training & Validation Curves (100 & 300 Epochs)", y=1.02)
     plt.tight_layout()
     plt.savefig(out_dir / "lstm_100_300_epochs.png", dpi=150, bbox_inches="tight")
     plt.close(fig)
@@ -75,12 +84,12 @@ def save_roc_pr_curves(probs_dict: dict, y_test, out_path: Path) -> None:
         axes[1].plot(rec, prec, label=f"{name} (AP={average_precision_score(y_test, probs):.3f})")
 
     axes[0].plot([0, 1], [0, 1], "k--", alpha=0.5)
-    axes[0].set_title("ROC Curves (Test Set)")
+    axes[0].set_title("ROC Curves — Baselines vs Proposed Models")
     axes[0].set_xlabel("False Positive Rate")
     axes[0].set_ylabel("True Positive Rate")
     axes[0].legend(fontsize=8)
 
-    axes[1].set_title("Precision-Recall Curves (Test Set)")
+    axes[1].set_title("Precision-Recall Curves — Baselines vs Proposed")
     axes[1].set_xlabel("Recall")
     axes[1].set_ylabel("Precision")
     axes[1].legend(fontsize=8)
@@ -90,12 +99,11 @@ def save_roc_pr_curves(probs_dict: dict, y_test, out_path: Path) -> None:
     plt.close(fig)
 
 
-def save_lime_plot(global_lime: pd.Series, out_path: Path) -> None:
+def save_lime_plot(global_lime: pd.Series, title: str, out_path: Path) -> None:
     fig, ax = plt.subplots(figsize=(9, 5))
     global_lime.head(15).sort_values().plot(kind="barh", color="#0284c7", ax=ax)
-    ax.set_title("Global LIME Feature Importance (Fused Ensemble + PyTorch LSTM)")
+    ax.set_title(title)
     ax.set_xlabel("Mean |Local Surrogate Weight|")
     plt.tight_layout()
     plt.savefig(out_path, dpi=150)
     plt.close(fig)
-

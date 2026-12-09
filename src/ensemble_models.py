@@ -1,68 +1,56 @@
-"""Ensemble & Model Fusion architectures from Chapter 5."""
+"""Regularized Baseline and Proposed Models from Chapter 5."""
 
 from sklearn.ensemble import (
     AdaBoostClassifier,
     GradientBoostingClassifier,
     RandomForestClassifier,
-    StackingClassifier,
     VotingClassifier,
 )
-from sklearn.linear_model import LogisticRegression
 from xgboost import XGBClassifier
 
-from src.deep_models import PyTorchLSTMClassifier
+from src.deep_models import PyTorchTabularSeqClassifier
 
 
 def build_all_models(seed: int = 42) -> dict:
-    """Instantiate all Chapter 5 individual, deep learning, and fused models."""
-    rf = RandomForestClassifier(n_estimators=300, class_weight="balanced", random_state=seed)
-    ada = AdaBoostClassifier(n_estimators=100, random_state=seed)
-    gb = GradientBoostingClassifier(n_estimators=200, random_state=seed)
-    xgb = XGBClassifier(
-        n_estimators=200,
-        learning_rate=0.05,
-        max_depth=4,
-        eval_metric="logloss",
-        random_state=seed,
-    )
-    lstm_150 = PyTorchLSTMClassifier(
-        epochs=150,
-        batch_size=32,
-        lr=1e-3,
-        hidden_size=64,
-        num_layers=2,
-        dropout=0.2,
-        random_state=seed,
-    )
+    """
+    Build regularized Baseline and Proposed models from Chapter 5
+    (without boosting_score leakage and with Early Stopping / L2 / tree regularization).
+    """
+    mnet = PyTorchTabularSeqClassifier(arch="mnet", epochs=120, weight_decay=1e-3, dropout=0.35, patience=20, random_state=seed)
+    cnn = PyTorchTabularSeqClassifier(arch="cnn", epochs=120, weight_decay=1e-3, dropout=0.35, patience=20, random_state=seed)
+    lstm_base = PyTorchTabularSeqClassifier(arch="lstm", epochs=120, weight_decay=1e-3, dropout=0.35, patience=20, random_state=seed)
 
-    soft_voting = VotingClassifier(
+    hybrid = VotingClassifier(
         estimators=[
-            ("rf", RandomForestClassifier(n_estimators=300, class_weight="balanced", random_state=seed)),
-            ("gb", GradientBoostingClassifier(n_estimators=200, random_state=seed)),
-            ("xgb", XGBClassifier(n_estimators=200, learning_rate=0.05, max_depth=4, eval_metric="logloss", random_state=seed)),
-            ("lstm", PyTorchLSTMClassifier(epochs=150, batch_size=32, lr=1e-3, hidden_size=64, num_layers=2, dropout=0.2, random_state=seed)),
+            ("cnn", PyTorchTabularSeqClassifier(arch="cnn", epochs=120, weight_decay=1e-3, dropout=0.35, patience=20, random_state=seed)),
+            ("lstm", PyTorchTabularSeqClassifier(arch="lstm", epochs=120, weight_decay=1e-3, dropout=0.35, patience=20, random_state=seed)),
+            ("rf", RandomForestClassifier(n_estimators=200, max_depth=10, min_samples_leaf=3, class_weight="balanced", random_state=seed)),
         ],
         voting="soft",
     )
 
-    stacking = StackingClassifier(
+    adaboost = AdaBoostClassifier(n_estimators=80, learning_rate=0.5, random_state=seed)
+
+    proposed_lstm = PyTorchTabularSeqClassifier(
+        arch="proposed_lstm", epochs=150, weight_decay=1e-3, dropout=0.35, patience=20, random_state=seed
+    )
+
+    proposed_lstm_ens = VotingClassifier(
         estimators=[
-            ("rf", RandomForestClassifier(n_estimators=300, class_weight="balanced", random_state=seed)),
-            ("gb", GradientBoostingClassifier(n_estimators=200, random_state=seed)),
-            ("xgb", XGBClassifier(n_estimators=200, learning_rate=0.05, max_depth=4, eval_metric="logloss", random_state=seed)),
-            ("lstm", PyTorchLSTMClassifier(epochs=150, batch_size=32, lr=1e-3, hidden_size=64, num_layers=2, dropout=0.2, random_state=seed)),
+            ("rf", RandomForestClassifier(n_estimators=250, max_depth=10, min_samples_leaf=3, class_weight="balanced", random_state=seed)),
+            ("gb", GradientBoostingClassifier(n_estimators=150, max_depth=3, subsample=0.8, random_state=seed)),
+            ("xgb", XGBClassifier(n_estimators=150, learning_rate=0.05, max_depth=3, subsample=0.8, colsample_bytree=0.8, reg_lambda=2.0, eval_metric="logloss", random_state=seed)),
+            ("proposed_lstm", PyTorchTabularSeqClassifier(arch="proposed_lstm", epochs=150, weight_decay=1e-3, dropout=0.35, patience=20, random_state=seed)),
         ],
-        final_estimator=LogisticRegression(class_weight="balanced", max_iter=1000, random_state=seed),
-        cv=5,
+        voting="soft",
     )
 
     return {
-        "RandomForest": rf,
-        "AdaBoost": ada,
-        "GradientBoosting": gb,
-        "XGBoost": xgb,
-        "PyTorch_LSTM_150ep": lstm_150,
-        "Fusion_SoftVoting_LSTM": soft_voting,
-        "Fusion_Stacking_LSTM": stacking,
+        "LIME+M-Net": mnet,
+        "LIME-CNN": cnn,
+        "LIME+LSTM": lstm_base,
+        "HYBRID": hybrid,
+        "AdaBoostClassifier": adaboost,
+        "Proposed LSTM": proposed_lstm,
+        "Proposed LSTM+ENS(XAI)": proposed_lstm_ens,
     }
-

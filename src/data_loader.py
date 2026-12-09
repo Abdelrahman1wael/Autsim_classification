@@ -23,7 +23,8 @@ def load_train_test_data(data_dir: str = "data", use_smote_train: bool = True):
     train_df = pd.read_csv(train_file)
     test_df = pd.read_csv(test_file)
 
-    feature_names = [c for c in train_df.columns if c != "target"]
+    drop_cols = {"target", "boosting_score"}
+    feature_names = [c for c in train_df.columns if c not in drop_cols]
     X_train = train_df[feature_names].values
     y_train = train_df["target"].values.astype(int)
     X_test = test_df[feature_names].values
