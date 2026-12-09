@@ -1,0 +1,8 @@
+Model,Accuracy,Balanced_Acc,Precision_YES,Recall_YES,F1_YES,ROC_AUC,PR_AUC
+RandomForest,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+AdaBoost,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+GradientBoosting,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+XGBoost,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+Fusion_SoftVoting_LSTM,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+Fusion_Stacking_LSTM,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+PyTorch_LSTM_150ep,0.9574,0.946,0.9211,0.9211,0.9211,0.9941,0.9841
